@@ -1247,3 +1247,14 @@ footer{flex-wrap:wrap}
 .rv-switch button{flex:1 1 140px;padding:10px 12px;border:2px solid var(--line);background:var(--ink);color:var(--paper);font-weight:700;border-radius:999px;cursor:pointer;transition:border-color .15s,background .15s}
 .rv-switch button[aria-pressed="true"]{background:var(--sun);color:var(--ink);border-color:var(--ink);box-shadow:3px 3px 0 var(--pop)}
 .rv-edit{display:grid;gap:8px;margin-top:8px;border-top:2px dashed var(--line);padding-top:10px}.rv-edit label{display:grid;gap:4px;font-size:13px}.rv-edit input,.rv-edit textarea{font:inherit;padding:8px;color:inherit;background:transparent;border:2px solid var(--line)}
+
+/* Terms, privacy and accessibility */
+.legal-dlg{max-width:680px}
+.legal-dlg h4{margin:14px 0 8px;font-size:1.15rem}
+.legal-dlg p,.legal-dlg li{line-height:1.6;margin:0 0 10px}
+.legal-dlg ul{padding-inline-start:20px;margin:0 0 10px}
+.legal-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.legal-tabs button{padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.legal-tabs button[aria-selected="true"]{background:var(--sun);color:var(--ink);border-color:var(--ink)}
+.legal-links{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+button.flink{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}

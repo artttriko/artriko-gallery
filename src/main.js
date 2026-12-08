@@ -1198,6 +1198,24 @@ const DEFAULT_TEXTS={
 };
 let TEXTS={...DEFAULT_TEXTS};
 const rich=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+/* Terms, privacy and accessibility (footer links and the review form open them); business details come from the admin */
+function renderLegal(){
+  const T=TEXTS||{},v=k=>String(T[k]||"").trim();
+  document.querySelectorAll(".bz-name").forEach(e=>e.textContent=v("bizName")||"ARTRIKO");
+  document.querySelectorAll(".bz-id").forEach(e=>e.textContent=v("bizId"));document.querySelectorAll(".bz-idw").forEach(e=>e.hidden=!v("bizId"));
+  document.querySelectorAll(".bz-city").forEach(e=>e.textContent=v("bizCity"));document.querySelectorAll(".bz-cityw").forEach(e=>e.hidden=!v("bizCity"));
+  const c=[];if(v("bizEmail"))c.push(`<a href="mailto:${esc(v("bizEmail"))}">${esc(v("bizEmail"))}</a>`);if(v("bizPhone"))c.push(`<a href="tel:${esc(v("bizPhone"))}" dir="ltr">${esc(v("bizPhone"))}</a>`);
+  const html=c.length?c.join(" או "):"הודעה באינסטגרם @artttriko";
+  document.querySelectorAll(".bz-contact").forEach(e=>e.innerHTML=html);
+}
+function openLegal(tab){
+  renderLegal();
+  document.querySelectorAll("#legalDlg .legal-sec").forEach(s=>s.hidden=s.dataset.lg!==tab);
+  document.querySelectorAll("#legalTabs [data-lg]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.lg===tab)));
+  const d=$("#legalDlg");if(!d.open)d.showModal();d.querySelector(".legal-sec:not([hidden])")?.scrollIntoView({block:"start"});
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-legal]");if(!b)return;e.preventDefault();openLegal(b.dataset.legal)});
+$("#legalTabs").addEventListener("click",e=>{const b=e.target.closest("[data-lg]");if(b)openLegal(b.dataset.lg)});
 function renderTexts(){
   const T=TEXTS;
   $("#tH1").innerHTML=`${esc(T.h1a)} ${T.h1hl?`<em>${esc(T.h1hl)}</em>`:""}<br>${esc(T.h1b)} ${T.h1red?`<b>${esc(T.h1red)}</b>`:""}`;
@@ -1264,7 +1282,7 @@ function renderTexts(){
   cacheLines("intro",T.introLines);
 }
 renderTexts();
-const TF={rvHi:"#xRvHi",socialTitle:"#xSocialTitle",socialText:"#xSocialText",giftOcc:"#xGiftOcc",giftGroupT:"#xGiftGroupT",giftGroup:"#xGiftGroup",giftSteps:"#xGiftSteps",giftEnd:"#xGiftEnd",heroMode:"#xHeroMode",eyebrow:"#xEyebrow",sub:"#xSub",aboutEyebrow:"#xAboutEyebrow",aboutTitle:"#xAboutTitle",aboutText:"#xAboutText",aboutStats:"#xAboutStats",finale:"#xFinale",h1a:"#xH1a",h1hl:"#xH1hl",h1b:"#xH1b",h1red:"#xH1red",p1:"#xP1",p2:"#xP2",burst:"#xBurst",ctaMain:"#xCtaMain",ctaOrder:"#xCtaOrder",giftEyebrow:"#xGiftEyebrow",giftTitle:"#xGiftTitle",giftText:"#xGiftText",giftCta:"#xGiftCta",nudgePiece:"#xNudgePiece",nudgeLesson:"#xNudgeLesson",nudgeDone:"#xNudgeDone",rvThanks:"#xRvThanks",galNote:"#xGalNote",wsEyebrow:"#xWsEyebrow",wsTitle:"#xWsTitle",wsText:"#xWsText",wsFormats:"#xWsFormats",wsCta:"#xWsCta",wsAir:"#xWsAir",wsBrush:"#xWsBrush",wsCombo:"#xWsCombo",waNumber:"#xWaNumber",introLines:"#xIntro",studioLines:"#xStudio"};
+const TF={bizName:"#xBizName",bizId:"#xBizId",bizCity:"#xBizCity",bizEmail:"#xBizEmail",bizPhone:"#xBizPhone",rvHi:"#xRvHi",socialTitle:"#xSocialTitle",socialText:"#xSocialText",giftOcc:"#xGiftOcc",giftGroupT:"#xGiftGroupT",giftGroup:"#xGiftGroup",giftSteps:"#xGiftSteps",giftEnd:"#xGiftEnd",heroMode:"#xHeroMode",eyebrow:"#xEyebrow",sub:"#xSub",aboutEyebrow:"#xAboutEyebrow",aboutTitle:"#xAboutTitle",aboutText:"#xAboutText",aboutStats:"#xAboutStats",finale:"#xFinale",h1a:"#xH1a",h1hl:"#xH1hl",h1b:"#xH1b",h1red:"#xH1red",p1:"#xP1",p2:"#xP2",burst:"#xBurst",ctaMain:"#xCtaMain",ctaOrder:"#xCtaOrder",giftEyebrow:"#xGiftEyebrow",giftTitle:"#xGiftTitle",giftText:"#xGiftText",giftCta:"#xGiftCta",nudgePiece:"#xNudgePiece",nudgeLesson:"#xNudgeLesson",nudgeDone:"#xNudgeDone",rvThanks:"#xRvThanks",galNote:"#xGalNote",wsEyebrow:"#xWsEyebrow",wsTitle:"#xWsTitle",wsText:"#xWsText",wsFormats:"#xWsFormats",wsCta:"#xWsCta",wsAir:"#xWsAir",wsBrush:"#xWsBrush",wsCombo:"#xWsCombo",waNumber:"#xWaNumber",introLines:"#xIntro",studioLines:"#xStudio"};
 const BF={btnIg:"#xBtnIg",btnTt:"#xBtnTt",btnWa:"#xBtnWa",btnLearn:"#xBtnLearn",btnGuide:"#xBtnGuide"};
 function fillTextForm(){for(const k in TF)$(TF[k]).value=TEXTS[k]??"";for(const k in BF)$(BF[k]).checked=TEXTS[k]!==false;renderWsPhAdmin()}
 $("#tf").onsubmit=async e=>{e.preventDefault();const before={...TEXTS};for(const k in TF)TEXTS[k]=$(TF[k]).value;for(const k in BF)TEXTS[k]=$(BF[k]).checked;await putSetting("texts",TEXTS);pushHist({type:"texts",before,after:{...TEXTS}});renderTexts();if(before.heroMode!==TEXTS.heroMode){HERO_ID=null;render()}$("#xMsg").textContent="נשמר. הדף הראשי עודכן."};

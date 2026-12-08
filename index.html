@@ -284,6 +284,7 @@
 
   <footer>
     <span>© ARTRIKO · <a class="flink" href="#guide">המדריך לפסלי אספנות</a></span>
+    <span class="legal-links"><button type="button" class="flink" data-legal="terms">תקנון</button> · <button type="button" class="flink" data-legal="privacy">מדיניות פרטיות</button> · <button type="button" class="flink" data-legal="a11y">הצהרת נגישות</button></span>
     <p class="foot-note" id="footNote" hidden></p>
   </footer>
 </div>
@@ -339,6 +340,55 @@
   <div class="cr-bar"><button type="button" class="pill" id="crCancel">ביטול</button><button type="button" class="pill solid" id="crSave">✓ שמירה</button></div>
 </dialog>
 
+<dialog id="legalDlg" class="sheet legal-dlg" aria-labelledby="legalTitle">
+  <button class="x" data-close aria-label="סגירה">✕</button>
+  <h3 id="legalTitle">מידע משפטי</h3>
+  <div class="legal-tabs" role="tablist" id="legalTabs">
+    <button type="button" role="tab" data-lg="terms">תקנון</button>
+    <button type="button" role="tab" data-lg="privacy">פרטיות</button>
+    <button type="button" role="tab" data-lg="a11y">נגישות</button>
+  </div>
+
+  <section class="legal-sec" data-lg="terms">
+    <h4>תקנון האתר</h4>
+    <p><b>1. מי אנחנו.</b> האתר artriko.art מופעל על ידי <span class="bz-name">ARTRIKO</span><span class="bz-idw">, עוסק זעיר מספר <span class="bz-id"></span></span><span class="bz-cityw">, <span class="bz-city"></span></span>. יצירת קשר: <span class="bz-contact"></span>. השימוש באתר כפוף לתקנון הזה ולמדיניות הפרטיות.</p>
+    <p><b>2. מה יש באתר.</b> האתר הוא גלריה שמציגה פסלים, דיורמות ומתנות בעבודת יד, ומידע על שיעורי צביעה. אין באתר רכישה או תשלום. הזמנה נעשית בשיחה, בוואטסאפ או באינסטגרם, ושם מסכמים בכתב לפני תחילת העבודה את המחיר, זמן ההכנה, אופן התשלום ואופן המסירה.</p>
+    <p><b>3. עבודות בהזמנה אישית.</b> עבודה שמיוצרת במיוחד לפי בקשה אישית אינה ניתנת לביטול אחרי שהעבודה התחילה, בהתאם לחוק הגנת הצרכן ולתקנות הביטול. אם שולמה מקדמה, תנאי ההחזר שלה יסוכמו מראש בכתב.</p>
+    <p><b>4. עבודות מוכנות שמוצגות כזמינות לרכישה.</b> אפשר לבטל רכישה תוך 14 ימים מיום קבלת הפריט, כשהוא שלם ולא נפגע. בביטול ייגבו דמי ביטול בגובה 5% מהמחיר או 100 ₪, הנמוך מביניהם, ועלות ההחזרה על חשבון הלקוח, אלא אם הפריט פגום או שונה ממה שסוכם. את ההודעה על ביטול שולחים בוואטסאפ או במייל.</p>
+    <p><b>5. אופי העבודות.</b> כל עבודה נצבעת ביד, ולכן ייתכנו הבדלים קטנים בגוון ובפרטים לעומת התמונות. הצבעים במסך עשויים להיראות אחרת במציאות. העבודות הן פריטי תצוגה ואספנות, הן אינן צעצוע ואינן מיועדות לילדים צעירים, כי יש בהן חלקים קטנים ושבירים.</p>
+    <p><b>6. שיעורים.</b> שיעורי הצביעה פרטיים, למשתתף אחד או לקבוצה של עד 4. התוכן, המחיר, המועד ותנאי הביטול או הדחייה של כל שיעור מסוכמים מראש.</p>
+    <p><b>7. המלצות.</b> ההמלצות באתר נכתבות על ידי לקוחות ותלמידים, ומתפרסמות אחרי אישור. מותר לא לפרסם המלצה פוגענית, לא רלוונטית או כזו שמפרה זכויות של אחרים. אנחנו עשויים לתקן טעויות כתיב קטנות, בלי לשנות את התוכן או את המשמעות. כל מי שכתב המלצה יכול לבקש לתקן או להסיר אותה בכל עת.</p>
+    <p><b>8. זכויות יוצרים וסימנים.</b> התמונות, הטקסטים והעיצוב באתר שייכים ל־ARTRIKO, ואין להעתיק אותם בלי אישור. הדמויות שמוצגות בחלק מהעבודות שייכות לבעלי הזכויות שלהן. העבודות הן יצירות מעריצים בעבודת יד, ואין ל־ARTRIKO קשר לבעלי הזכויות או אישור מהם.</p>
+    <p><b>9. אחריות.</b> המידע באתר מוצג כמו שהוא, ונעשה מאמץ שיהיה מדויק. ARTRIKO לא אחראית לנזק שנגרם משימוש באתר או מהסתמכות על מידע כללי בו, למעט מה שנקבע בחוק.</p>
+    <p><b>10. דין וסמכות.</b> על התקנון חלים דיני מדינת ישראל, וסמכות השיפוט נתונה לבתי המשפט המוסמכים בישראל.</p>
+    <p class="note">התקנון עודכן לאחרונה בדצמבר 2026, ועשוי להשתנות מעת לעת.</p>
+  </section>
+
+  <section class="legal-sec" data-lg="privacy" hidden>
+    <h4>מדיניות פרטיות</h4>
+    <p><b>מה נאסף ולמה.</b></p>
+    <ul>
+      <li><b>המלצות:</b> השם שבוחרים להציג, הדירוג, הטקסט והתמונות שמעלים. המטרה היא לפרסם את ההמלצה באתר. כדי למנוע הצפה של הודעות כוזבות נשמר גם קוד מוצפן של כתובת הרשת, שלא ניתן לשחזר ממנו את הכתובת עצמה.</li>
+      <li><b>סטטיסטיקת ביקורים:</b> כדי לדעת כמה אנשים מבקרים באתר, נשמרים קוד מוצפן של כתובת הרשת ומזהה אקראי שנוצר בדפדפן. אין בהם שם, טלפון או פרטים מזהים אחרים.</li>
+      <li><b>אהבתי:</b> הלבבות שמסמנים נשמרים בדפדפן שלך בלבד, כדי לזכור מה סימנת.</li>
+      <li><b>פניות:</b> כפתורי הוואטסאפ והאינסטגרם פותחים שיחה באפליקציות האלה. מה שנכתב שם כפוף גם למדיניות הפרטיות שלהן.</li>
+    </ul>
+    <p><b>אין חובה למסור מידע.</b> אפשר לגלוש באתר בלי לכתוב המלצה ובלי למסור שום פרט.</p>
+    <p><b>עם מי המידע משותף.</b> המידע לא נמכר ולא מועבר לשיווק. הוא נשמר אצל ספקי שירות שמפעילים את האתר: Supabase לאחסון המידע והתמונות, ו־Vercel לאירוח האתר. השרתים שלהם עשויים להיות מחוץ לישראל.</p>
+    <p><b>עוגיות ומעקב.</b> האתר לא משתמש בעוגיות פרסום ולא בכלי מעקב של צד שלישי. נעשה שימוש באחסון בדפדפן רק לצורך הפעולה של האתר.</p>
+    <p><b>הזכויות שלך.</b> אפשר לבקש לעיין במידע עליך, לתקן אותו או למחוק אותו, כולל הסרת המלצה ותמונות, בפנייה ל־<span class="bz-contact"></span>.</p>
+    <p class="note">המדיניות עודכנה לאחרונה בדצמבר 2026.</p>
+  </section>
+
+  <section class="legal-sec" data-lg="a11y" hidden>
+    <h4>הצהרת נגישות</h4>
+    <p>חשוב לנו שכל אחד יוכל להשתמש באתר. האתר בנוי בעברית מימין לשמאל, אפשר לנווט בו במקלדת, לתמונות יש תיאור חלופי, והאנימציות נעצרות כשמוגדר במכשיר להפחית תנועה.</p>
+    <p>האתר עדיין לא עבר בדיקת נגישות מלאה לפי התקן הישראלי 5568, וייתכן שחלקים בו אינם נגישים במלואם.</p>
+    <p><b>נתקלת בקושי?</b> אפשר לפנות אלינו ב־<span class="bz-contact"></span>, ונשמח לעזור ולתקן.</p>
+    <p class="note">ההצהרה עודכנה לאחרונה בדצמבר 2026.</p>
+  </section>
+</dialog>
+
 <dialog id="rvDlg" class="sheet rv-dlg" aria-labelledby="rvDlgTitle">
   <button class="x" data-close aria-label="סגירה">✕</button>
   <form id="rvForm" novalidate>
@@ -364,7 +414,7 @@
       <input class="hp" id="rvWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="note rv-msg" id="rvMsg" role="status"></p>
       <button class="pill big solid" type="submit" id="rvSend">שליחת ההמלצה</button>
-      <p class="note">ההמלצה תופיע באתר אחרי אישור קצר.</p>
+      <p class="note">ההמלצה תופיע באתר אחרי אישור קצר. בשליחה מאשרים לפרסם באתר את השם, הטקסט והתמונות, ואפשר לבקש להסיר אותם בכל עת. <button type="button" class="flink" data-legal="privacy">מדיניות הפרטיות</button></p>
     </div>
     <div class="rv-step rv-done" id="rvDone" hidden>
       <div class="rv-done-ic" aria-hidden="true">★</div>
@@ -505,6 +555,13 @@
       <label>רשתות חברתיות: טקסט (ריק = הפס לא מוצג)<textarea id="xSocialText" maxlength="300" style="min-height:70px"></textarea></label>
       <label class="full">משפט הסיום בתחתית הדף הראשי (/ מפריד בין שתי השורות)<input id="xFinale" maxlength="100"></label>
       <label class="full">הערה קטנה מתחת לגלריה (ריק = לא מוצגת)<textarea id="xGalNote" maxlength="300" style="min-height:60px"></textarea></label>
+      <h4 class="full" style="margin:10px 0 0">פרטי העסק לתקנון ולמדיניות הפרטיות</h4>
+      <p class="note full" style="margin:0">מופיעים בתקנון, במדיניות הפרטיות ובהצהרת הנגישות שבתחתית האתר.</p>
+      <label>שם העסק או שם מלא<input id="xBizName" maxlength="80"></label>
+      <label>מספר עוסק<input id="xBizId" maxlength="20" inputmode="numeric"></label>
+      <label>עיר<input id="xBizCity" maxlength="40"></label>
+      <label>מייל לפניות<input id="xBizEmail" maxlength="80" type="email"></label>
+      <label>טלפון לפניות<input id="xBizPhone" maxlength="20" type="tel"></label>
       <h4 class="full" style="margin:10px 0 0">טופס ההמלצה</h4>
       <p class="note full" style="margin:0">משפט לכל שורה. בכל פתיחה של הטופס מוצג משפט אחר מהרשימה. אפשר להוסיף, למחוק ולשנות.</p>
       <label>עידוד להוסיף תמונה (פסל או מתנה)<textarea id="xNudgePiece" maxlength="1500" style="min-height:130px"></textarea></label>
