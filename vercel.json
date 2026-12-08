@@ -3,6 +3,8 @@
     { "source": "/:p([Dd][Rr][Ee][Aa][Mm])", "destination": "/dream/index.html" },
     { "source": "/:p([Dd][Rr][Ee][Aa][Mm])/", "destination": "/dream/index.html" },
     { "source": "/:p([Kk][Uu][Bb][Ii][Yy][Aa])", "destination": "/dream/index.html" },
-    { "source": "/:p([Kk][Uu][Bb][Ii][Yy][Aa])/", "destination": "/dream/index.html" }
+    { "source": "/:p([Kk][Uu][Bb][Ii][Yy][Aa])/", "destination": "/dream/index.html" },
+    { "source": "/:p([Tt][Ii][Pp][Ss])", "destination": "/tips/index.html" },
+    { "source": "/:p([Tt][Ii][Pp][Ss])/", "destination": "/tips/index.html" }
   ]
 }
