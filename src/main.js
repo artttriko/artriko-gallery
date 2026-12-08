@@ -1978,6 +1978,9 @@ loadReviews();loadLikes();
   const sz=+load("size");setSize(sz||300);
   const cols=load("cols");if(cols){$("#grid").className="grid cols-"+cols;press(document.querySelector("[data-cols]").parentNode,document.querySelector(`[data-cols="${cols}"]`))}
   const t=await getSetting("texts");if(t)TEXTS={...DEFAULT_TEXTS,...t};if(!String(TEXTS.waNumber||"").trim())TEXTS.waNumber=DEFAULT_TEXTS.waNumber;renderTexts();fillTextForm();
+  // artriko.art/?legal=terms|privacy|a11y (linked from /tips): open that document once the business details are loaded
+  const lg=new URLSearchParams(location.search).get("legal");
+  if(["terms","privacy","a11y"].includes(lg)){history.replaceState(null,"",location.pathname+location.hash);openLegal(lg)}
   setStudio((await getSetting("studio"))??STUDIO_DEFAULT);
   const rm=await getSetting("room");if(rm){ROOM=rm;applyRoom()}
   const stored=await dbAll();
