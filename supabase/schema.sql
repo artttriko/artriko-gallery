@@ -146,3 +146,9 @@ grant select, insert, update, delete on all tables in schema public to service_r
 -- and cleared when it goes back to 'sale'. The site shows "נחטף השבוע!" for 7 days after it.
 --   column public.works.sold_at timestamptz
 --   function public.works_track_sold() + trigger works_track_sold (before insert or update)
+
+-- ============ Tips page: equipment recommendations from visitors ============
+-- migration "tip_recs_community" (2026-12-09): table public.tip_recs (name, product, body, link, photo, status
+-- pending|approved|hidden), private table tip_rec_ips (salted IP hash, 3 per day), RLS: the public reads approved
+-- only, admins update/delete. Visitors insert only through submit_tip_rec(...), called by /api/rec with the server
+-- secret. Photos go to the "reviews" bucket under u/. Approval happens in the admin panel (Reviews tab).

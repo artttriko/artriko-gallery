@@ -2,6 +2,7 @@
 // the admin approves it. A visitor can send up to 3 reviews a day (by salted IP hash; the IP is never stored).
 // Photos are uploaded by the browser to the "reviews" bucket first; only their URLs arrive here.
 import { createHash } from "node:crypto";
+import { notify } from "./_notify.js";
 
 const fixName = t => String(t ?? "").replace(/(^|[^א-ת])([ולבמשכ]{0,2})סער(?![א-ת])/g, (m, a, p) => a + p + "סהר");
 const clip = (v, n) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, n);
@@ -32,7 +33,7 @@ export default async function handler(req, res) {
     body: JSON.stringify({ p_secret: VISIT_SECRET, p_ip_hash: ipHash, p_kind: kind, p_name: name, p_subject: subject,
       p_service: r1, p_reliable: r2, p_pro: r3, p_body: body, p_photos: photos }),
   });
-  if (r.ok) return res.status(200).json({ ok: true });
+  if (r.ok) { await notify("ARTRIKO: המלצה חדשה עליך", "יש המלצה חדשה שמחכה לאישור בפאנל הניהול."); return res.status(200).json({ ok: true }); }
   const t = await r.text();
   if (/too_many/.test(t)) return res.status(429).json({ code: "too_many" });
   console.error("submit_review", r.status, t.slice(0, 300));

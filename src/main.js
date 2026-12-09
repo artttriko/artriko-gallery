@@ -400,7 +400,8 @@ function renderHome(){
         <a class="pill solid tz-go" href="#learn">לשיעורים ←</a></div>
       ${ph.length?`<div class="tz-row tz-ph">${ph.map((u,i)=>`<button type="button" data-wsph="${i}"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join("")}</div>`:""}</section>`}
   if(T.btnGuide!==false)P.guide=`<a class="tz tz-guide" href="#guide"><span class="ws-eyebrow">המדריך לאספנים</span><b>באסט, דיורמה או פסל מלא? מה זה סקייל, ומה ההבדל בין רזין ל־FDM?</b><span class="tz-go-t">לקריאה במדריך ←</span></a>`;
-  box.innerHTML=navOrder().filter(k=>k!=="home").map(k=>P[k]||"").join("");
+  const tipsTeaser=`<a class="tz tz-guide" href="/tips"><span class="ws-eyebrow">טיפים להתחלה</span><b>מתחילים עם איירבראש? הציוד, הצבעים והטיפים שאני עובד איתם, במקום אחד.</b><span class="tz-go-t">לעמוד הטיפים ←</span></a>`;
+  box.innerHTML=navOrder().filter(k=>k!=="home").map(k=>P[k]||"").join("")+tipsTeaser;
 }
 $("#teasers").addEventListener("click",e=>{
   if(e.target.closest("[data-rvwrite]")){rvOpen();return}
@@ -1790,7 +1791,7 @@ async function loadReviews(){
   const {data,error}=await sb.from("reviews").select("id,kind,name,subject,r_service,r_reliable,r_pro,body,photos,status,created_at").order("created_at",{ascending:false});
   if(error){console.error(error);return}
   REVIEWS=(data||[]).map(r=>({...r,photos:Array.isArray(r.photos)?r.photos:[]}));
-  renderReviews();if(S.admin)renderReviewsAdmin();
+  renderReviews();if(S.admin){renderReviewsAdmin();loadTipRecs()}
 }
 function renderReviews(){
   const pub=REVIEWS.filter(r=>r.status==="approved");
@@ -1969,6 +1970,33 @@ $("#rvAdmList").addEventListener("click",async e=>{
     const paths=(r?.photos||[]).map(u=>u.split("/object/public/reviews/")[1]).filter(Boolean);if(paths.length)sb.storage.from("reviews").remove(paths);
   }else{const {error}=await sb.from("reviews").update({status:a}).eq("id",id);if(error){toast("השמירה נכשלה");return}}
   toast(a==="approved"?"ההמלצה פורסמה באתר":a==="hidden"?"ההמלצה הוסתרה":"ההמלצה נמחקה");loadReviews()});
+
+/* ---- tips page (artriko.art/tips): equipment recommendations from visitors. They wait here for approval ---- */
+let TIPRECS=[],TR_ADM="pending";
+async function loadTipRecs(){
+  if(!S.admin)return;
+  const {data,error}=await sb.from("tip_recs").select("id,name,product,body,link,photo,status,created_at").order("created_at",{ascending:false});
+  if(error){console.error(error);return}
+  TIPRECS=data||[];renderTipRecs();
+}
+function renderTipRecs(){
+  const n=TIPRECS.filter(r=>r.status==="pending").length,pn=$("#trPendN");if(!pn)return;pn.hidden=!n;pn.textContent=n;
+  $("#trAdmList").innerHTML=TIPRECS.filter(r=>r.status===TR_ADM).map(r=>`<div class="rv-adm-i" data-id="${esc(r.id)}">
+    <div class="rv-adm-h"><b>${esc(r.name)}</b><span class="rv-tag piece">${esc(r.product)}</span><small>${new Date(r.created_at).toLocaleDateString("he-IL")}</small></div>
+    <p>${esc(r.body)}</p>
+    ${r.link?`<small class="note" dir="ltr">${esc(r.link)}</small>`:""}
+    ${r.photo?`<div class="rv-ph"><a href="${esc(r.photo)}" target="_blank" rel="noopener"><img src="${esc(r.photo)}" alt=""></a></div>`:""}
+    <div class="row">${r.status!=="approved"?`<button type="button" class="pill small solid" data-tr="approved">אישור ופרסום</button>`:""}${r.status!=="hidden"?`<button type="button" class="pill small" data-tr="hidden">הסתרה</button>`:""}<button type="button" class="pill small danger" data-tr="delete">מחיקה</button></div>
+  </div>`).join("")||`<p class="note">${TR_ADM==="pending"?"אין המלצות ציוד שמחכות לאישור.":"אין כאן המלצות."}</p>`;
+}
+$("#trAdmTabs")?.addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;TR_ADM=b.dataset.s;$("#trAdmTabs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderTipRecs()});
+$("#trAdmList")?.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-tr]");if(!b)return;const id=b.closest("[data-id]").dataset.id,a=b.dataset.tr,r=TIPRECS.find(x=>x.id===id);
+  if(a==="delete"){if(!confirm("למחוק את ההמלצה לצמיתות?"))return;
+    const {error}=await sb.from("tip_recs").delete().eq("id",id);if(error){toast("המחיקה נכשלה");return}
+    const p=(r?.photo||"").split("/object/public/reviews/")[1];if(p)sb.storage.from("reviews").remove([p]);
+  }else{const {error}=await sb.from("tip_recs").update({status:a}).eq("id",id);if(error){toast("השמירה נכשלה");return}}
+  toast(a==="approved"?"ההמלצה פורסמה בדף הטיפים":a==="hidden"?"ההמלצה הוסתרה":"ההמלצה נמחקה");loadTipRecs()});
 
 loadReviews();loadLikes();
 
