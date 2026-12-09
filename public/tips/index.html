@@ -247,6 +247,6 @@ function openDone(){toast('',null);lastFocus=d.activeElement;dn.hidden=false;d.b
 function closeDone(){dn.hidden=true;d.body.style.overflow='';shell.forEach(function(e){e.removeAttribute('inert')});lastFocus&&lastFocus.focus&&lastFocus.focus()}
 d.getElementById('donex').onclick=closeDone;d.getElementById('donego').addEventListener('click',function(){setTimeout(closeDone,300)});dn.addEventListener('click',function(e){if(e.target===dn)closeDone()});addEventListener('keydown',function(e){if(e.key==='Escape'&&!dn.hidden)closeDone()});
 /* checklist memory */
-[].slice.call(d.querySelectorAll('.chk input')).forEach(function(i){var k='artriko_chk_'+i.dataset.k;try{if(S&&S.getItem(k)==='1')i.checked=true}catch(e){}i.addEventListener('change',function(){try{S&&S.setItem(k,i.checked?'1':'0')}catch(e){}})});
+[].slice.call(d.querySelectorAll('.chk input')).forEach(function(i){var k='artriko_chk_'+i.dataset.k;try{if(S&&S.getItem(k)==='1')i.checked=true}catch(e){}i.addEventListener('change',function(){try{S&&S.setItem(k,i.checked?'1':'0')}catch(e){}if(i.checked&&[].every.call(d.querySelectorAll('.chk input'),function(x){return x.checked}))openDone()})});
 })();
 </script></body></html>
