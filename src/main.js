@@ -1666,7 +1666,7 @@ $("#igGuide").href=CFG.instagram;$("#ttGuide").href=CFG.tiktok;
 document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>{S.filter={cat:b.dataset.goto,tech:"",sale:false};render();location.hash="gallery"});
 
 /* ================= Menu order (set in admin) ================= */
-function navLabels(){return {home:"ראשי",gallery:"גלריה",reviews:"המלצות",gifts:"מעבר לפסלים",learn:"שיעורים",guide:"המדריך לאספנים"}}
+function navLabels(){return {home:"ראשי",gallery:"גלריה",reviews:"המלצות",gifts:"מעבר לפסלים",learn:"שיעורים",guide:"המדריך לאספנים",tips:"טיפים למתחילים"}}
 function navOrder(){const all=Object.keys(navLabels()),o=(Array.isArray(TEXTS.navOrder)?TEXTS.navOrder:[]).filter(k=>all.includes(k));return [...o,...all.filter(k=>!o.includes(k))]}
 function applyNavOrder(){const nav=$("#secnav");if(!nav)return;navOrder().forEach(k=>{const a=nav.querySelector(`[data-k="${k}"]`);if(a)nav.appendChild(a)});renderNavOrderAdmin()}
 function renderNavOrderAdmin(){const box=$("#navOrder");if(!box)return;const o=navOrder();
@@ -1686,7 +1686,7 @@ function route(){
   const id=location.hash.slice(1),page=pageOfHash(location.hash);
   Object.entries(PAGE_EL).forEach(([k,sel])=>{$(sel).hidden=k!==page});
   document.documentElement.dataset.page=page;
-  document.querySelectorAll("#secnav a").forEach(a=>a.classList.toggle("on",pageOfHash(a.getAttribute("href"))===page));
+  document.querySelectorAll("#secnav a").forEach(a=>{const h=a.getAttribute("href")||"";a.classList.toggle("on",h.startsWith("#")&&pageOfHash(h)===page)});
   $("#galBtn").classList.toggle("on",page==="gallery");setMenu(false);
   if(page==="guide")track("guide");
   const t=id&&!PAGE_EL[id]&&id!=="top"?document.getElementById(id):null;
