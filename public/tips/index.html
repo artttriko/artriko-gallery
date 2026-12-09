@@ -249,4 +249,54 @@ d.getElementById('donex').onclick=closeDone;d.getElementById('donego').addEventL
 /* checklist memory */
 [].slice.call(d.querySelectorAll('.chk input')).forEach(function(i){var k='artriko_chk_'+i.dataset.k;try{if(S&&S.getItem(k)==='1')i.checked=true}catch(e){}i.addEventListener('change',function(){try{S&&S.setItem(k,i.checked?'1':'0')}catch(e){}if(i.checked&&[].every.call(d.querySelectorAll('.chk input'),function(x){return x.checked}))openDone()})});
 })();
-</script></body></html>
+</script><style id="mtabs-css">
+@media (max-width:760px){
+ body.mtabs main>section{display:none}
+ body.mtabs main>section.cur{display:block;animation:mtIn .25s ease}
+ @keyframes mtIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+ nav .mt-add{flex:none;border:2px solid #000;background:var(--pink);color:#fff;font:800 15px inherit;font-family:inherit;border-radius:99px;padding:7px 14px;box-shadow:2px 2px 0 #000;cursor:pointer}
+ .mt-pn{display:flex;gap:10px;margin:22px 0 6px}
+ .mt-pn button{flex:1;padding:13px 10px;border-radius:14px;border:2px solid #ffffff3a;background:var(--card);color:var(--tx);font:700 15px inherit;font-family:inherit;cursor:pointer}
+ .mt-pn button.nx{background:var(--yel);color:#130d10;border-color:#000;box-shadow:3px 3px 0 #000}
+ .mt-hero-add{display:inline-block;margin-top:10px;background:none;border:0;color:var(--yel);font:700 15px inherit;font-family:inherit;text-decoration:underline;cursor:pointer}
+ body.mtabs .start{padding-top:12px;padding-bottom:12px}
+ body.mtabs .start.fold .chk,body.mtabs .start.fold .sub{display:none}
+ body.mtabs .start h2{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
+ body.mtabs .start h2:after{content:"▾";font-size:.8em;transition:transform .2s}
+ body.mtabs .start.fold h2:after{transform:rotate(90deg)}
+}
+</style>
+<script>
+/* Phone layout: one category at a time (like app tabs) instead of one very long page.
+   The sticky chips switch categories, every category ends with previous/next,
+   and "add a recommendation" is always one tap away in the chips bar and under the title. */
+(function(){
+ var mq=matchMedia('(max-width:760px)');if(!mq.matches)return;
+ var d=document,b=d.body,nav=d.querySelector('nav'),secs=[].slice.call(d.querySelectorAll('main>section[id]'));if(!nav||!secs.length)return;
+ b.classList.add('mtabs');
+ var links=[].slice.call(nav.querySelectorAll('a[data-s]'));
+ var open=function(){var o=d.getElementById('commOpen');if(o)o.click()};
+ var add=d.createElement('button');add.type='button';add.className='mt-add';add.textContent='+ המלצה שלי';add.onclick=open;nav.insertBefore(add,nav.firstChild);
+ var hero=d.querySelector('header .wrap');if(hero){var hb=d.createElement('button');hb.type='button';hb.className='mt-hero-add';hb.textContent='יש לך ציוד שעבד טוב? להוסיף המלצה';hb.onclick=open;hero.appendChild(hb)}
+ var name=function(id){var a=links.filter(function(l){return l.dataset.s===id})[0];return a?a.textContent:''};
+ secs.forEach(function(s,i){var pn=d.createElement('div');pn.className='mt-pn';
+  if(i>0){var pv=d.createElement('button');pv.type='button';pv.textContent='→ '+name(secs[i-1].id);pv.onclick=function(){show(secs[i-1].id,1)};pn.appendChild(pv)}
+  if(i<secs.length-1){var nx=d.createElement('button');nx.type='button';nx.className='nx';nx.textContent='הבא: '+name(secs[i+1].id)+' ←';nx.onclick=function(){show(secs[i+1].id,1)};pn.appendChild(nx)}
+  s.appendChild(pn)});
+ var cur=null;
+ function mark(){links.forEach(function(a){var on=a.dataset.s===cur;a.classList.toggle('on',on);if(on)nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.clientWidth/2,behavior:'smooth'})})}
+ function show(id,jump){if(!d.getElementById(id))id=secs[0].id;cur=id;
+  secs.forEach(function(s){var on=s.id===id;s.classList.toggle('cur',on);if(on)[].slice.call(s.querySelectorAll('.rv')).concat(s.classList.contains('rv')?[s]:[]).forEach(function(e){e.classList.add('in')})});
+  mark();if(history.replaceState)history.replaceState(null,'','#'+id);
+  if(jump){var y=nav.getBoundingClientRect().top+scrollY;scrollTo({top:Math.max(0,y-2),behavior:'smooth'})}}
+ links.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();show(a.dataset.s,1)})});
+ /* the page's own scroll tracking marks chips by position; in this layout the chosen category stays marked */
+ addEventListener('scroll',function(){requestAnimationFrame(function(){requestAnimationFrame(mark)})},{passive:true});
+ /* links inside the page to a category (#disc and #learn stay as they are) */
+ d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.dataset.s)return;var id=a.getAttribute('href').slice(1);if(secs.some(function(s){return s.id===id})){e.preventDefault();show(id,1)}});
+ /* the starter checklist folds once something is ticked, so the categories come up first */
+ var st=d.querySelector('.start');if(st){var h2=st.querySelector('h2');var any=[].slice.call(st.querySelectorAll('input[type=checkbox]')).some(function(c){return c.checked});if(any)st.classList.add('fold');if(h2)h2.addEventListener('click',function(){st.classList.toggle('fold')})}
+ var h=(location.hash||'').slice(1);show(secs.some(function(s){return s.id===h})?h:secs[0].id,0);
+})();
+</script>
+</body></html>
